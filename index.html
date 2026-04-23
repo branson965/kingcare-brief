@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KingCare — Participant Brief</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap');
+  :root{--navy:#1B3F6B;--navy-dark:#0F2744;--green:#2E7D32;--bg:#F4F6FA;--card:#FFFFFF;--text:#1a1a2e;--muted:#64748b;--border:#E2E8F0;}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;padding-bottom:48px;max-width:100vw;overflow-x:hidden;}
+  .hero{background:linear-gradient(160deg,#0F2744 0%,#1B3F6B 60%,#2A5298 100%);padding:40px 24px 36px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,0.04);}
+  .hero::after{content:'';position:absolute;bottom:-60px;left:-30px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.03);}
+  .logo-wrap{position:relative;z-index:1;margin-bottom:20px;}
+  .logo-wrap svg{width:56px;height:56px;margin:0 auto;display:block;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.3));}
+  .hero h1{font-size:28px;font-weight:600;color:white;letter-spacing:-0.5px;margin-bottom:6px;position:relative;z-index:1;}
+  .hero-sub{font-size:14px;color:#8AABCC;font-weight:300;position:relative;z-index:1;margin-bottom:18px;}
+  .time-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.18);color:white;padding:7px 16px;border-radius:24px;font-size:13px;font-weight:500;position:relative;z-index:1;}
+  .time-dot{width:7px;height:7px;background:#4ADE80;border-radius:50%;animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+  .container{max-width:480px;margin:0 auto;padding:0 16px;}
+  .progress-wrap{margin:20px 0 0;}
+  .progress-steps{display:flex;gap:8px;align-items:center;}
+  .prog-step{flex:1;text-align:center;}
+  .prog-bar{height:5px;border-radius:3px;margin-bottom:5px;}
+  .prog-bar.done{background:var(--green);}
+  .prog-bar.active{background:var(--navy);}
+  .prog-bar.todo{background:#D1D5DB;}
+  .prog-label{font-size:10px;color:var(--muted);font-weight:500;}
+  .card{background:var(--card);border-radius:16px;padding:22px 20px;margin-top:14px;border:1px solid var(--border);box-shadow:0 1px 4px rgba(0,0,0,0.05),0 4px 16px rgba(0,0,0,0.03);}
+  .card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .step-badge{width:34px;height:34px;background:var(--navy);border-radius:10px;color:white;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .step-title{font-size:16px;font-weight:600;color:var(--navy);line-height:1.2;}
+  .step-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+  .card p{font-size:14px;color:#374151;line-height:1.65;}
+  .login-box{background:#F0F5FF;border:1.5px solid #C5D5F0;border-radius:12px;overflow:hidden;margin-top:14px;}
+  .login-row{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #DDE7F5;gap:12px;}
+  .login-row:last-child{border-bottom:none;}
+  .login-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.6px;flex-shrink:0;}
+  .login-value{font-family:'DM Mono','Courier New',monospace;font-size:13px;color:var(--navy);font-weight:500;background:white;padding:4px 10px;border-radius:7px;border:1px solid #C5D5F0;word-break:break-all;text-align:right;}
+  .task-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .task-item{display:flex;gap:12px;align-items:flex-start;background:#F9FAFF;border:1px solid #EAEDFF;border-radius:12px;padding:13px 14px;}
+  .task-icon{font-size:18px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:white;border-radius:8px;border:1px solid #E5E8F5;}
+  .task-num{font-size:10px;font-weight:700;color:var(--navy);margin-bottom:2px;text-transform:uppercase;letter-spacing:0.4px;}
+  .task-name{font-size:14px;font-weight:600;color:#1E293B;margin-bottom:3px;}
+  .task-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+  .reassurance{background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:12px;padding:14px 16px;margin-top:14px;display:flex;gap:10px;align-items:flex-start;}
+  .reassurance-icon{font-size:18px;flex-shrink:0;}
+  .reassurance p{font-size:13px;color:#166534;line-height:1.55;}
+  .sec-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin:22px 0 0;display:block;}
+  .cta-card{background:linear-gradient(135deg,var(--navy-dark) 0%,var(--navy) 100%);border-radius:16px;padding:28px 22px 24px;margin-top:14px;text-align:center;box-shadow:0 8px 24px rgba(27,63,107,0.25);}
+  .cta-card h3{color:white;font-size:20px;font-weight:600;margin-bottom:8px;letter-spacing:-0.3px;}
+  .cta-card p{color:#8AABCC;font-size:13px;margin-bottom:22px;line-height:1.6;}
+  .cta-btn{display:flex;align-items:center;justify-content:center;gap:8px;background:white;color:var(--navy);font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;padding:15px 24px;border-radius:12px;text-decoration:none;border:none;cursor:pointer;width:100%;letter-spacing:-0.2px;box-shadow:0 2px 8px rgba(0,0,0,0.15);}
+  .cta-btn:active{transform:scale(0.97);}
+  .cta-note{margin-top:12px;font-size:11px;color:#5A7A9A;font-style:italic;}
+  .footer{margin-top:16px;padding:16px 20px;background:white;border-radius:12px;border:1px solid var(--border);text-align:center;}
+  .footer p{font-size:12px;color:var(--muted);line-height:1.6;}
+  .footer strong{color:var(--navy);font-weight:600;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="logo-wrap">
+    <svg viewBox="40 10 120 168" xmlns="http://www.w3.org/2000/svg">
+      <path d="M58,15 Q42,15 42,31 L42,108 Q42,152 100,170 Q158,152 158,108 L158,31 Q158,15 142,15 Z" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+      <circle cx="70" cy="44" r="9" fill="white"/>
+      <rect x="64" y="51" width="12" height="28" rx="3" fill="white"/>
+      <circle cx="100" cy="29" r="9" fill="white"/>
+      <rect x="94" y="36" width="12" height="43" rx="3" fill="white"/>
+      <circle cx="130" cy="44" r="9" fill="white"/>
+      <rect x="124" y="51" width="12" height="28" rx="3" fill="white"/>
+      <rect x="56" y="79" width="88" height="12" rx="6" fill="white"/>
+      <path d="M42,112 Q100,102 158,112" stroke="rgba(255,255,255,0.6)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>KingCare Evaluation</h1>
+  <p class="hero-sub">Birmingham City University — Final Year Project</p>
+  <div class="time-badge">
+    <div class="time-dot"></div>
+    About 20 minutes total
+  </div>
+</div>
+
+<div class="container">
+
+  <span class="sec-label">Your session</span>
+  <div class="progress-wrap">
+    <div class="progress-steps">
+      <div class="prog-step"><div class="prog-bar done"></div><div class="prog-label">Read this</div></div>
+      <div class="prog-step"><div class="prog-bar active"></div><div class="prog-label">Log in</div></div>
+      <div class="prog-step"><div class="prog-bar todo"></div><div class="prog-label">5 tasks</div></div>
+      <div class="prog-step"><div class="prog-bar todo"></div><div class="prog-label">Survey</div></div>
+    </div>
+  </div>
+
+  <div class="reassurance">
+    <div class="reassurance-icon">✅</div>
+    <p><strong>No experience needed.</strong> You are testing the software — not being tested yourself. If something feels confusing, that is exactly the kind of feedback that helps.</p>
+  </div>
+
+  <span class="sec-label">Step 1 — What this is</span>
+  <div class="card">
+    <p>KingCare is a web platform that helps children's residential care homes manage their compliance records. This is part of a final-year Computer Science project at Birmingham City University.</p>
+    <br>
+    <p>You'll spend a few minutes exploring the real platform, complete five short tasks, then answer a 12-question survey. <strong>No prior knowledge needed — first impressions are exactly what we're looking for.</strong></p>
+  </div>
+
+  <span class="sec-label">Step 2 — Log in to the platform</span>
+  <div class="card">
+    <div class="card-head">
+      <div class="step-badge">2</div>
+      <div>
+        <div class="step-title">Open the website below</div>
+        <div class="step-sub">Use these login details exactly as shown</div>
+      </div>
+    </div>
+    <div class="login-box">
+      <div class="login-row">
+        <span class="login-label">Website</span>
+        <span class="login-value">kingcare.uk</span>
+      </div>
+      <div class="login-row">
+        <span class="login-label">Email</span>
+        <span class="login-value">participant@kingcare.uk</span>
+      </div>
+      <div class="login-row">
+        <span class="login-label">Password</span>
+        <span class="login-value">KingCare2026!</span>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-top:12px;">This is a shared demo account with test data only. No real personal data is involved.</p>
+  </div>
+
+  <span class="sec-label">Step 3 — Complete these 5 tasks</span>
+  <div class="card">
+    <div class="card-head">
+      <div class="step-badge">3</div>
+      <div>
+        <div class="step-title">Work through each task in order</div>
+        <div class="step-sub">Take your time — there is no rush at all</div>
+      </div>
+    </div>
+    <ul class="task-list">
+      <li class="task-item">
+        <div class="task-icon">🏠</div>
+        <div>
+          <div class="task-num">Task 1</div>
+          <div class="task-name">Look at the Dashboard</div>
+          <div class="task-desc">Spend 60 seconds on the main screen. How many children are in care? Are there any alerts showing?</div>
+        </div>
+      </li>
+      <li class="task-item">
+        <div class="task-icon">⚠️</div>
+        <div>
+          <div class="task-num">Task 2</div>
+          <div class="task-name">Log a new incident</div>
+          <div class="task-desc">Find the Incidents section and log a new incident. Example: a young person fell in the garden and grazed their knee. Save it when done.</div>
+        </div>
+      </li>
+      <li class="task-item">
+        <div class="task-icon">👶</div>
+        <div>
+          <div class="task-num">Task 3</div>
+          <div class="task-name">Find a child's record</div>
+          <div class="task-desc">Go to the Children section. Click on any child and find their admission date and legal status.</div>
+        </div>
+      </li>
+      <li class="task-item">
+        <div class="task-icon">🔍</div>
+        <div>
+          <div class="task-num">Task 4</div>
+          <div class="task-name">Inspector Evidence View</div>
+          <div class="task-desc">Find "Inspector View" in the sidebar. Click the tab labelled "J2 — Incidents & Safeguarding". What information is shown?</div>
+        </div>
+      </li>
+      <li class="task-item">
+        <div class="task-icon">📄</div>
+        <div>
+          <div class="task-num">Task 5</div>
+          <div class="task-name">Upload a document</div>
+          <div class="task-desc">Go to Documents and upload any file from your device. Set the category to Safeguarding and tap upload.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <span class="sec-label">Step 4 — Complete the survey</span>
+  <div class="cta-card">
+    <h3>Last step — quick survey</h3>
+    <p>Once you've completed the five tasks, tap the button below to open the survey. 12 questions, about 3–4 minutes. Your answers go directly to the researcher.</p>
+    <a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSckF8y5aDVqUu-9_XJfeMRplRkTne9ZsRpbp4I7iDeNAYIIpA/viewform?usp=sharing" target="_blank">
+      Open the Survey &#8594;
+    </a>
+    <div class="cta-note">Opens in a new tab — takes about 3 minutes</div>
+  </div>
+
+  <div class="footer">
+    <p>Questions? Contact the researcher:<br>
+    <strong>branson@kingcare.uk</strong><br><br>
+    Branson Kouaya &middot; BSc (Hons) Computer Science<br>
+    Birmingham City University &middot; CMP6200</p>
+  </div>
+
+</div>
+</body>
+</html>
